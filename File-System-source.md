@@ -15,9 +15,9 @@ Contains the source added fields and the folder list configuration.
   * `path`: Required. The path to the folder.
   * `library`: The library where the documents retrieved from this folder should be uploaded. If not provided, the library indicated in the [global settings file](Application-configuration#sharepointsettingsjson-file) is used.
   * `filePattern`: Filter to upload only certain files. If not provided, all files are considered. The pattern is the typical operating system pattern. Example: `"filePattern": "*.pdf"` will include only PDF files.
-  * `recursive`: Indicates whether the documents folder should include all sub folders at any level. Default value: false.
+  * `recursive`: Indicates whether the documents folder should include all sub folders at any level. Default value: `false`.
     * Note `.archive` and `.failed` sub folders are ignored.
-  * `preserveOriginalName`: Flag used to control the name of the uploaded file. If false, the file name receives an ID added between the file name and file extension prior to uploading, so that file names are unique in SharePoint. Default value: false.
+  * `preserveOriginalName`: Flag used to control the name of the uploaded file. If `false`, the file name receives an ID added between the file name and file extension prior to uploading, so that file names are unique in SharePoint. Default value: `false`.
   * `fields`: A list of fields to be applied to all uploaded documents in this folder.
 
 ### Example
