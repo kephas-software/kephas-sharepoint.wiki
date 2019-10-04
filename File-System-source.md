@@ -4,7 +4,7 @@ The most simple way of uploading documents to Microsoft SharePoint is to configu
 
 During the time the source is active, it scans for new documents in the indicated folders and uploads them to the configured Microsoft SharePoint libraries/lists. Uploaded files are moved to `.archive`, a child folder of the scanned folder. Documents which failed to upload are moved to `.failed` folder, which is also a child folder of the scanned folder.
 
-Uploaded files receive a unique ID added between the file name and file extension prior to uploading. This is by design, as uploading files with the same name should not overwrite/add a new version to the same file. If, however, this behavior is not desired, you can disable it by setting `"preserveOriginalName": false`.
+Uploaded files receive a unique ID added between the file name and file extension prior to uploading. This is by design, as uploading files with the same name should not overwrite/add a new version to the same file. If, however, this behavior is not desired, you can disable it by setting `"preserveOriginalName": true`.
 
 ## _fileSystemSettings.json_ file
 
