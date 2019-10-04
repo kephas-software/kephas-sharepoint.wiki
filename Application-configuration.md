@@ -7,7 +7,7 @@ Their structure is the common [JSON](https://en.wikipedia.org/wiki/JSON) format,
 ## Setting up document fields
 
 
-## `sharePointSettings.json`
+## sharePointSettings.json file
 
 ### Purpose
 Contains the Microsoft SharePoint Online connection information and default settings applied to all sources, folders, and accounts.
@@ -50,7 +50,7 @@ Contains the Microsoft SharePoint Online connection information and default sett
 }
 ```
 
-## `idGeneratorSettings.json`
+## idGeneratorSettings.json file
 
 ### Purpose
 Internal application settings, please do not modify or delete.
