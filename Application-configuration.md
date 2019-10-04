@@ -6,6 +6,61 @@ Their structure is the common [JSON](https://en.wikipedia.org/wiki/JSON) format,
 
 ## Setting up document fields
 
+The application allows to configure document fields at various levels. The rule is that the fields are added from the top level to the bottom level, overwriting their values if the same name is used. For example, for the [file system source](File-system-source), the fields are added in the following order:
+
+* Application level: default fields set up in the _sharePointSettings.json_ file.
+* Source level: fields set up in the _fileSystemSettings.json_ file.
+* Folder level: fields set up for the folder containing the document.
+
+The lower the level, the higher the priority of the fields.
+
+Let's consider the following configuration, based on the example above:
+
+* _sharePointSettings.json_
+
+```JSON
+{
+    ...
+    "defaults": {
+        ...
+        "fields": {
+            "RequireOCR": true,
+        }
+    }
+}
+```
+
+* _fileSystemSettings.json_
+
+```JSON
+{
+    "fields": {
+        "Source": "Scan",
+        "RequireOCR": false
+    },
+    "syncFolders": [
+        ...
+        {
+            "path": "D:\\Temp\\ToSyncUnknown",
+            "fields": {
+                "Source": "Unknown",
+                "RequireOCR": true,
+                "Kind": "Other"
+            }
+        }
+    ]
+}
+```
+
+The application will add the following fields to the document:
+1. `RequireOCR: true` from the application level settings.
+1. `Source: Scan` from the file system source level, and also the `RequireOCR`'s value will be overwritten with `false`.
+1. `Source: Unknown` from the folder level will overwrite the `Scan` value, `RequireOCR` will be overwritten again with `true`, and `Kind: Other` will be added.
+
+Finally, the document will have the following fields:
+* `RequireOCR: true`
+* `Source: Unknown`
+* `Kind: Other`
 
 ## _sharePointSettings.json_ file
 
@@ -26,6 +81,7 @@ Contains the Microsoft SharePoint Online connection information and default sett
   * `textContentField`: The name of the list field/column storing the extracted text from the uploaded document. For documents needing OCR, this is the place where the extracted text will be stored, to enable full-text search over the documents. Type: multi-line text. Default value: TextContent.
   * `originalNameField`: The name of the list field/column storing the original file name. Type: one-line text. Default value: OriginalName.
   * `parentIdField`: The name of the list field/column storing the SyncID of the container document. A typical case are mail messages, where the extracted attachments hold a reference to the container message. Type: one-line text. Default value: ParentID.
+  * `fields`: A list of fields that should be applied to all uploaded documents, regardless of source.
 
 ### Example
 
@@ -57,7 +113,7 @@ Internal application settings, please do not modify or delete.
 
 ## Final considerations
 
-> Warning: All configured libraries/lists and fields in Microsoft SharePoint must be created and with proper permissions assigned at the time of their use. Currently, the application does not create missing items.
+> Warning: All configured libraries/lists and fields in Microsoft SharePoint must be created and assigned with proper permissions at the time of their use. Currently, the application does not create missing items.
 
 > Warning: do not rename or delete the configuration files, as the results are unpredictable!
 
