@@ -24,7 +24,7 @@ Let's consider the following configuration, based on the example above:
     "defaults": {
         ...
         "fields": {
-            "RequireOCR": true,
+            "RequireOCR": true
         }
     }
 }
@@ -100,7 +100,8 @@ Contains the Microsoft SharePoint Online connection information and default sett
         "originalNameField": "OriginalName",
         "parentIdField": "ParentID",
         "fields": {
-            "AnotherField": "<another-field-value>",
+            "AField": "<a-field-value>",
+            "AnotherField": "<another-field-value>"
         }
     }
 }
