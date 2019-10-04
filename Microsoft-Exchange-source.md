@@ -9,44 +9,70 @@ Uploaded messages receive as name a truncated subject (max. 100 characters), to 
 ## _exchangeSettings.json_ file
 
 ### Purpose
-Contains the source added fields and the folder list configuration.
-* `fields`: A list of fields to be applied to all uploaded documents in the configured folders.
-* `syncFolders`: An array of folder configurations. For each folder, the following options are available:
-  * `path`: Required. The path to the folder.
-  * `library`: The library where the documents retrieved from this folder should be uploaded. If not provided, the library indicated in the [global settings file](Application-configuration#sharepointsettingsjson-file) is used.
-  * `filePattern`: Filter to upload only certain files. If not provided, all files are considered. The pattern is the typical operating system pattern. Example: `"filePattern": "*.pdf"` will include only PDF files.
-  * `recursive`: Indicates whether the documents folder should include all sub folders at any level. Default value: `false`.
-    * Note `.archive` and `.failed` sub folders are ignored.
-  * `preserveOriginalName`: Flag used to control the name of the uploaded file. If `false`, the file name receives an ID added between the file name and file extension prior to uploading, so that file names are unique in SharePoint. Default value: `false`.
-  * `fields`: A list of fields to be applied to all uploaded documents in this folder.
+Contains server connection settings, attachment pattern, the source added fields and the lit of configured Microsoft Exchange accounts.
+* `serverName`: Required. The Microsoft Exchange server name. For on-premise deployments this may be an IP address or a computer name, while for Microsoft Exchange Online this is the server URL.
+* `port`: Required. The port for IMAP connection.
+* `fields`: A list of fields to be applied to all uploaded messages in the configured accounts and folders.
+* `attachmentFields`: A list of fields to be applied to all uploaded attachments in the configured accounts and folders.
+  * Because attachments are part of a message, all message fields are also applied to the attachments. The attachments, however, may add new or overwrite them.
+* `attachmentPattern`: A string containing a list of file name patterns separated by `,` or `|`, just like the operating system file patterns. If not provided, all attachments are uploaded.
+  * Note: some HTML based mails contain images which should be typically ignored, like signature pictures. Use this option to include only relevant attachments.
+  * Example: `"attachmentPattern": "*.pdf,*.doc,*.docx,*.xls,*.xlsx,*.ppt,*.pptx,*.html,*.htm,*.msg,*.eml"`.
+* `account`: An array of account configurations. For each account, the following options are available:
+  * `userName`: the user name of the Microsoft Exchange account.
+  * `userEncryptedPassword`: the encrypted password of the user configured above. Check the [encrypt command](Text-encryption) for more information about how to get an encrypted password.
+  * `userPassword`: the plain password of the user configured above.
+    * **Avoid using this value in the long run, use it only for the initial connection testing and, after that, switch to the encrypted password.**
+    * Do not use both `userPassword` and `userEncryptedPassword` settings at the same time. Even though the application will not complain, it is not ensured that a specific setting is used.
+  * `userAddress`: the user mail address.
+  * `archiveFolder`: the folder where messages should be moved after a successful upload. Default value: Archive.
+    * If this folder does not exist, it will be created.
+  * `failedFolder`: the folder where messages should be moved after a failed upload. Default value: SyncFailed.
+    * If this folder does not exist, it will be created.
+  * `fields`: A list of fields to be applied to all uploaded messages and attachments from this account.
+  * `attachmentFields`: A list of fields to be applied to all uploaded attachments from this account.
+  * `syncFolders`: An array of folder configurations. For each folder, the following options are available:
+    * `path`: Required. The path to the folder. Nested folders will specify a path using the Exchange separator character `/`.
+    * `library`: The library where the documents retrieved from this folder should be uploaded. If not provided, the library indicated in the [global settings file](Application-configuration#sharepointsettingsjson-file) is used.
+    * `recursive`: Indicates whether the mail folder should include all sub folders at any level. Default value: `false`.
+      * Note: configured archive and failed folders are ignored.
+    * `fields`: A list of fields to be applied to all uploaded messages and attachments in this folder.
+    * `attachmentFields`: A list of fields to be applied to all uploaded attachments from this account.
 
 ### Example
 
 ```JSON
 {
+    "serverName": "outlook.office365.com",
+    "port": 993,
+    "attachmentPattern": "*.pdf,*.doc,*.docx,*.xls,*.xlsx,*.ppt,*.pptx,*.html,*.htm,*.msg,*.eml",
     "fields": {
-        "Source": "Scan",
-        "RequireOCR": false
+        "Source": "Mail"
     },
-    "syncFolders": [
+    "attachmentFields": {
+        "RequireOCR": true
+    },
+    "accounts": [
         {
-            "path": "D:\\Temp\\ToSyncScan"
-        },
-        {
-            "path": "D:\\Temp\\ToSyncUnknown",
-            "recursive": true,
-            "library": "Unsorted",
+            "userName": "<invoices@company.com>",
+            "userEncryptedPassword": "<the-encrypted-password>",
+            "userAddress": "<my-user@company.com>",
+            "archiveFolder": "Archive",
+            "failedFolder": "SyncFailed",
             "fields": {
-                "Source": "Unknown",
-                "RequireOCR": true
-            }
+                "Partner": "Odoo"
+            },
+            "syncFolders": [
+                {
+                    "path": "Inbox",
+                    "library": "Invoices",
+                    "recursive": true,
+                    "fields": {
+                        "Kind": "Invoice"
+                    }
+                }
+            ]
         }
     ]
 }
 ```
-
-## Final considerations
-
-> Make sure that the user starting the application has read-write permissions for the configured folders, otherwise the application will not be able to work properly.
-
-> Please provide rooted directory names, as relative specified directories may lead to unpredictable results, depending from which current directory the application is started.
