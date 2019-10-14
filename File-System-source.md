@@ -18,6 +18,7 @@ Contains the source added fields and the folder list configuration.
   * `recursive`: Indicates whether the documents folder should include all sub folders at any level. Default value: `false`.
     * Note `.archive` and `.failed` sub folders are ignored.
   * `preserveOriginalName`: Flag used to control the name of the uploaded file. If `false`, the file name receives an ID added between the file name and file extension prior to uploading, so that file names are unique in SharePoint. Default value: `false`.
+  * `preserveFolderStructure`: Flag used to control the relative path of the uploaded file. If `false`, the file is uploaded in the list's root folder, otherwise a folder structure mirroring the source structure is created. Default value: `false`.
   * `fields`: A list of fields to be applied to all uploaded documents in this folder.
 
 ### Example
@@ -30,7 +31,8 @@ Contains the source added fields and the folder list configuration.
     },
     "syncFolders": [
         {
-            "path": "D:\\Temp\\ToSyncScan"
+            "path": "D:\\Temp\\ToSyncScan",
+            "preserveFolderStructure": true
         },
         {
             "path": "D:\\Temp\\ToSyncUnknown",
