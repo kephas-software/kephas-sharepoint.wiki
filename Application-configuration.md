@@ -114,7 +114,9 @@ Internal application settings, please do not modify or delete.
 
 ## Final considerations
 
-> Warning: All configured libraries/lists and fields in Microsoft SharePoint must be created and assigned with proper permissions at the time of their use. Currently, the application does not create missing items.
+> Warning: All configured libraries/lists in Microsoft SharePoint must be created and assigned with proper permissions at the time of their use.
+
+> The application creates fields not found in the lists' definition. Their type is given by their value. Warning: providing misspelled field names may result in creating unwanted fields, so be very careful when specifying field names.
 
 > Warning: do not rename or delete the configuration files, as the results are unpredictable!
 
