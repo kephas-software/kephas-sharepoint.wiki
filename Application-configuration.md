@@ -81,6 +81,7 @@ Contains the Microsoft SharePoint Online connection information and default sett
   * `textContentField`: The name of the list field/column storing the extracted text from the uploaded document. For documents needing OCR, this is the place where the extracted text will be stored, to enable full-text search over the documents. Type: multi-line text. Default value: TextContent.
   * `originalNameField`: The name of the list field/column storing the original file name. Type: one-line text. Default value: OriginalName.
   * `parentIdField`: The name of the list field/column storing the SyncID of the container document. A typical case are mail messages, where the extracted attachments hold a reference to the container message. Type: one-line text. Default value: ParentID.
+  * `keywordsField`: The name of the list field/column storing the search keywords. Type: one-line text. Default value: Keywords.
   * `fields`: A list of fields to be applied to all uploaded documents, regardless of source.
 
 ### Example
@@ -99,6 +100,7 @@ Contains the Microsoft SharePoint Online connection information and default sett
         "textContentField": "TextContent",
         "originalNameField": "OriginalName",
         "parentIdField": "ParentID",
+        "keywordsField": "Keywords",
         "fields": {
             "AField": "<a-field-value>",
             "AnotherField": "<another-field-value>"
