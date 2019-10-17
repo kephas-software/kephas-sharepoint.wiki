@@ -34,6 +34,7 @@ Contains server connection settings, attachment pattern, the source added fields
   * `syncFolders`: An array of folder configurations. For each folder, the following options are available:
     * `path`: Required. The path to the folder. Nested folders will specify a path using the Exchange separator character `/`.
     * `library`: The library where the documents retrieved from this folder should be uploaded. If not provided, the library indicated in the [global settings file](Application-configuration#sharepointsettingsjson-file) is used.
+    * `preserveFolderStructure`: Flag used to control the relative path of the uploaded file. If `false`, the file is uploaded in the list's root folder, otherwise a folder structure mirroring the source structure is created. Default value: `false`.
     * `recursive`: Indicates whether the mail folder should include all sub folders at any level. Default value: `false`.
       * Note: configured archive and failed folders are ignored.
     * `fields`: A list of fields to be applied to all uploaded messages and attachments in this folder.
@@ -67,6 +68,7 @@ Contains server connection settings, attachment pattern, the source added fields
                     "path": "Inbox",
                     "library": "Invoices",
                     "recursive": true,
+                    "preserveFolderStructure": true,
                     "fields": {
                         "Kind": "Invoice"
                     }
