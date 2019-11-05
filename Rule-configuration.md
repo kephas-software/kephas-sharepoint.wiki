@@ -29,6 +29,7 @@ The service supports rules for automatically setting field values based on keywo
         }
     ]
 }
+```
 
 * _match_: contains an array of keywords. If any of the keywords matches the document keyword, the rule fields will be added/overwritten.
 * _fields_: the fields to be added/overwritten when the document keywords match the list of rule keywords.
