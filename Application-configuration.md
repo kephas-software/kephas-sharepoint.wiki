@@ -109,6 +109,44 @@ Contains the Microsoft SharePoint Online connection information and default sett
 }
 ```
 
+## _ruleSettings.json_ file
+
+The service supports rules for automatically setting field values based on keyword matching and this file contains the rules. They will be executed in their defined order.
+
+```JSON
+{
+    "keywords": [
+        {
+            "match": [ "kunden", "kunde" ],
+            "fields": {
+                "PartnerKind": "Kunde"
+            }
+        },
+        {
+            "match": [ "lieferanten", "lieferant" ],
+            "fields": {
+                "PartnerKind": "Lieferant"
+            }
+        },
+        {
+            "match": [ "invoice", "rechnung", "rechnungen" ],
+            "fields": {
+                "DocumentKind": "Rechnung"
+            }
+        },
+        {
+            "match": [ "kephas-software.com", "kephas-software" ],
+            "fields": {
+                "Partner": "Kephas Software SRL"
+            }
+        }
+    ]
+}
+```
+
+* _match_: contains an array of keywords. If any of the keywords matches the document keyword, the rule fields will be added/overwritten.
+* _fields_: the fields to be added/overwritten when the document keywords match the list of rule keywords.
+
 ## _idGeneratorSettings.json_ file
 
 ### Purpose
