@@ -1,7 +1,6 @@
 * General considerations
   * [Application configuration](Application-configuration)
   * [Logging](Logging)
-  * [Rule configuration](Rule-configuration)
   * [Field value expressions](Field-value-expressions)
 * Document sources
   * [Microsoft Exchange](Microsoft-Exchange-source)
