@@ -67,12 +67,13 @@ Finally, the document will have the following fields:
 ### Purpose
 Contains the Microsoft SharePoint Online connection information and default settings applied to all sources, folders, and accounts.
 
-* `siteUrl`: the URL to the Microsoft SharePoint site. It has a typical form of `https://<mytenant>.sharepoint.com/sites/<mysite>`.
-* `userName`: the Azure AD account of the user connecting to the Microsoft SharePoint site. This user should have read-write permissions for all the target libraries/lists where the documents should be stored.
-* `userEncryptedPassword`: the encrypted password of the user configured above. Check the [encrypt command](Text-encryption) for more information about how to get an encrypted password.
-* `userPassword`: the plain password of the user configured above.
-  * **Avoid using this value in the long run, use it only for the initial connection testing and, after that, switch to the encrypted password.**
-  * Do not use both `userPassword` and `userEncryptedPassword` settings at the same time. Even though the application will not complain, it is not ensured that a specific setting is used.
+* `sites`: the named list of SharePoint sites to connect to.
+  * `siteUrl`: the URL to the Microsoft SharePoint site. It has a typical form of `https://<mytenant>.sharepoint.com/sites/<mysite>`.
+  * `userName`: the Azure AD account of the user connecting to the Microsoft SharePoint site. This user should have read-write permissions for all the target libraries/lists where the documents should be stored.
+  * `userEncryptedPassword`: the encrypted password of the user configured above. Check the [encrypt command](Text-encryption) for more information about how to get an encrypted password.
+  * `userPassword`: the plain password of the user configured above.
+    * **Avoid using this value in the long run, use it only for the initial connection testing and, after that, switch to the encrypted password.**
+    * Do not use both `userPassword` and `userEncryptedPassword` settings at the same time. Even though the application will not complain, it is not ensured that a specific setting is used.
 * `defaults`: section containing document related settings, applied to all sources.
   * `maxFileSize`: the maximum size in bytes of the documents accepted for upload. Default value: 10485760 (10 MB).
   * `library`: the default library where the documents should be uploaded. If a source does not specify a target library, this value is used for document upload. Default value: Unsorted.
@@ -90,10 +91,20 @@ Contains the Microsoft SharePoint Online connection information and default sett
 
 ```JSON
 {
-    "siteUrl": "https://<mytenant>.sharepoint.com/sites/<mysite>",
-    "userName": "<user@my-tenant.com>",
-    "userPassword": "<user-password>",
-    "userEncryptedPassword": "<some-long-text-containing-the-encrypted-password>",
+    "sites": {
+        "<mysite-1>": {
+            "siteUrl": "https://<mytenant>.sharepoint.com/sites/<mysite-1>",
+            "userName": "<user@my-tenant.com>",
+            "userPassword": "<user-password>",
+            "userEncryptedPassword": "<some-long-text-containing-the-encrypted-password>"
+        },
+        "<mysite-2>": {
+            "siteUrl": "https://<mytenant>.sharepoint.com/sites/<mysite-2>",
+            "userName": "<user2@my-tenant.com>",
+            "userPassword": "<user2-password>",
+            "userEncryptedPassword": "<some-long-text-containing-the-encrypted-password>"
+        }
+    },
     "defaults": {
         "maxFileSize": 10485760,
         "library": "Unsorted",
