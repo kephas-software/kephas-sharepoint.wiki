@@ -19,4 +19,4 @@ Deleting the log file does not affect the application as it will be created with
 
 ## Seq portal output
 
-With the default configuration, the application outputs the logs to Seq. For more information of this output type please check: https://datalust.co/seq/
+With the default configuration, the application outputs the logs to Seq. For more information of this output type please check: https://datalust.co/seq/.
