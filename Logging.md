@@ -17,8 +17,6 @@ Deleting the log file does not affect the application as it will be created with
 
 > Warning: make sure the user starting the application has enough permissions for read-write access to the `Log` folder.
 
-> Note: currently there is no possibility to configure the logging using configuration files.
-
 ## Seq portal output
 
 With the default configuration, the application outputs the logs to Seq. For more information of this output type please check: https://datalust.co/seq/
