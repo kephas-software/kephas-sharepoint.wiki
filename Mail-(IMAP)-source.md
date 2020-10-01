@@ -6,7 +6,7 @@ During the time the source is active, it scans for new emails in the indicated a
 
 Uploaded messages receive as name a truncated subject (max. 100 characters), to which a unique ID is appended. This is by design, as uploading messages with the same subject should not overwrite/add a new version to the same message. Additionally, each attachment matching the configured pattern will be uploaded as a separate file having as name the name of the uploaded message with the name of the attached file appended to it. This is by design, as in this way the message with its attachments are subsequent records in the SharePoint list. Nevertheless, the original subject and attachment name are saved in the [configured OriginalName field](Application-configuration#sharepointsettingsjson-file).
 
-## _exchangeSettings.json_ file
+## _mailSettings.json_ file
 
 ### Purpose
 Contains server connection settings, attachment pattern, the source added fields and the lit of configured Microsoft Exchange accounts.
@@ -18,6 +18,9 @@ Contains server connection settings, attachment pattern, the source added fields
 * `attachmentPattern`: A string containing a list of file name patterns separated by `,` or `|`, just like the operating system file patterns. If not provided, all attachments are uploaded.
   * Note: some HTML based mails contain images which should be typically ignored, like signature pictures. Use this option to include only relevant attachments.
   * Example: `"attachmentPattern": "*.pdf,*.doc,*.docx,*.xls,*.xlsx,*.ppt,*.pptx,*.html,*.htm,*.msg,*.eml"`.
+* `redirectFilePattern`: A string containing a file name pattern just like the operating system file patterns. If provided, all attachments with file names matching this pattern will not be uploaded as such, but redirected to another source for further processing. For example `*.msg` attachments will be redirected to the Mail source to unpack and upload the containing mail.
+* `strategy`: a string containing the name of a strategy to be applied when handling emails. If not provided, the first in the ordered list of strategies is used.
+  * Developer note: A strategy is a service implementing `IMailStrategy`. By default, the `MoveToArchive` strategy is used which moves the processed emails to the `Archive` folder, if successful, and to `SyncFailed` folder otherwise.
 * `account`: An array of account configurations. For each account, the following options are available:
   * `userName`: the user name of the Microsoft Exchange account.
   * `userEncryptedPassword`: the encrypted password of the user configured above. Check the [encrypt command](Text-encryption) for more information about how to get an encrypted password.
