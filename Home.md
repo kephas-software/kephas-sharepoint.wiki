@@ -3,7 +3,7 @@
   * [Logging](Logging)
   * [Field value expressions](Field-value-expressions)
 * Document sources
-  * [Mail (IMAP)](Mail-imap-source)
+  * [Mail (IMAP)](Mail-(IMAP)-source)
   * [File System](File-system-source)
 * Commands
   * [Text encryption](Text-encryption)
