@@ -1,4 +1,4 @@
-# Microsoft Exchange Source
+# Mail (IMAP) Source
 
 The application offers also the possibility of uploading mail messages with their attachments to Microsoft SharePoint. For this purpose, multiple mail accounts may be configured as document sources.
 
