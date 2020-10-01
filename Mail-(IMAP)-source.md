@@ -42,6 +42,9 @@ Contains server connection settings, attachment pattern, the source added fields
       * Note: configured archive and failed folders are ignored.
     * `fields`: A list of fields to be applied to all uploaded messages and attachments in this folder.
     * `attachmentFields`: A list of fields to be applied to all uploaded attachments from this account.
+    * `redirectFilePattern`: If specified, overrides the same setting at the root level.
+    * `strategy`: If specified, overrides the same setting at the root level.
+    * `query`: A string or JSON specifying a query for retrieving emails. See the [query examples](#Query-examples) further in this document.
 
 ### Example
 
@@ -81,3 +84,5 @@ Contains server connection settings, attachment pattern, the source added fields
     ]
 }
 ```
+
+### Query examples
