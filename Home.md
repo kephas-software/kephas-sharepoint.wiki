@@ -3,7 +3,7 @@
   * [Logging](Logging)
   * [Field value expressions](Field-value-expressions)
 * Document sources
-  * [Microsoft Exchange](Microsoft-Exchange-source)
+  * [Mail (IMAP)](Mail-imap-source)
   * [File System](File-system-source)
 * Commands
   * [Text encryption](Text-encryption)
