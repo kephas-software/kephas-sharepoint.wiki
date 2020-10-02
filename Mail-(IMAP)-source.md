@@ -101,7 +101,7 @@ Queries are built using predefined queries, query operators, and expression quer
 * `Old`: Matches messages that do not have the `Recent` flag set.
 * `New`: Matches messages with the `Recent` flag set but not the `Seen`.
 * `Flagged`: Matches messages with the `Flagged` flag set.
-* `Draft``: 
+* `Draft`: 
 * `Deleted`: 
 * `Answered`: 
 * `NotSeen`: 
