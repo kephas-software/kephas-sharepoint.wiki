@@ -44,7 +44,8 @@ Contains server connection settings, attachment pattern, the source added fields
     * `attachmentFields`: A list of fields to be applied to all uploaded attachments from this account.
     * `redirectFilePattern`: If specified, overrides the same setting at the root level.
     * `strategy`: If specified, overrides the same setting at the root level.
-    * `query`: A string or JSON specifying a query for retrieving emails. See the [query examples](#Query-examples) further in this document.
+    * `query`: A string or JSON specifying a query for retrieving emails. See [the query definition](#Mail-queries) and [the examples](#Mail-query-examples) further in this document.
+      * Note: if no query is specified, all emails are considered.
 
 ### Example
 
@@ -85,4 +86,76 @@ Contains server connection settings, attachment pattern, the source added fields
 }
 ```
 
-### Query examples
+### Mail queries
+
+Queries are built using predefined queries, query operators, and expression queries. Rules for building the query:
+* The names for queries, query operator and expression queries is case insensitive.
+* Predefined queries are specified as a string containing their name.
+* The query operators and expression queries contain at least one parameter. Parameters are specified as an array of values.
+* Date/Time values are provided as strings in the format "YYYY-MM-DD", optionally with the time: "YYYY-MM-DD hh:mm[:ss]".
+
+#### Predefined queries
+* `All`: Matches all messages in the folder.
+* `Seen`: Matches messages with the `Seen` flag set.
+* `Recent`: Matches messages with the `Recent` flag set.
+* `Old`: Matches messages that do not have the `Recent` flag set.
+* `New`: Matches messages with the `Recent` flag set but not the `Seen`.
+* `Flagged`: Matches messages with the `Flagged` flag set.
+* `Draft``: 
+* `Deleted`: 
+* `Answered`: 
+* `NotSeen`: 
+* `NotRecent`: 
+* `NotFlagged`: 
+* `NotDraft`: 
+* `NotAnswered`: 
+* `NotDeleted`: 
+
+#### Query operators
+* `And` (binary): Combines two queries using the logical AND operator.
+* `Or` (binary): Combines two queries using the logical OR operator.
+* `Not` (unary): Negates the query condition.
+* `Fuzzy` (unary): Applies a fuzzy matching algorithm to the specified query expression.
+
+#### Expression queries
+* `DeliveredAfter(date)`
+* `DeliveredBefore(date)`
+* `DeliveredOn(date)`
+* 'FromContains(text)`
+* 'CcContains(text)`
+* 'BccContains(text)`
+* 'SubjectContains(text)`
+* 'BodyContains(text)`
+
+### Mail query examples
+
+#### Search only not seen emails.
+```JSON
+{
+   ...
+   "query": "notseen"
+}
+```
+
+#### Search only not seen emails and not flagged.
+```JSON
+{
+   ...
+   "query": { "and": [ "notseen", "notflagged" ] }
+}
+```
+
+
+#### Search only not seen emails and not flagged and delivered after 2020-05-01.
+```JSON
+{
+   ...
+   "query": { "and": [
+                 "notseen",
+                 "and": [
+                     "notflagged",
+                     "deliveredAfter": [ "2020-05-01" ]
+                 ]
+              ] }
+}
+```
