@@ -121,11 +121,11 @@ Queries are built using predefined queries, query operators, and expression quer
 * `DeliveredAfter(date)`
 * `DeliveredBefore(date)`
 * `DeliveredOn(date)`
-* 'FromContains(text)`
-* 'CcContains(text)`
-* 'BccContains(text)`
-* 'SubjectContains(text)`
-* 'BodyContains(text)`
+* `FromContains(text)`
+* `CcContains(text)`
+* `BccContains(text)`
+* `SubjectContains(text)`
+* `BodyContains(text)`
 
 ### Mail query examples
 
@@ -152,10 +152,9 @@ Queries are built using predefined queries, query operators, and expression quer
    ...
    "query": { "and": [
                  "notseen",
-                 "and": [
-                     "notflagged",
-                     "deliveredAfter": [ "2020-05-01" ]
-                 ]
+                 {
+                     "and": [ "notflagged", { "deliveredAfter": [ "2020-05-01" ] } ]
+                 }
               ] }
 }
 ```
